@@ -1,0 +1,36 @@
+# Configuration for SAR data generation
+
+[SAR]
+# Assay selection criteria
+# Note: Script may need multiple manual restarts:
+# 1. Script fails if it can't select an assay automatically
+# 2. Add failed identifier and description of choice to [SAR.manual]
+#    (or @remove to remove the identifier)
+# 3. Restart script
+# 4. Repeat until all assays are processed
+
+# Script searches for these patterns ([SAR.prefix], [SAR.infix], ...)
+# in assay descriptions to:
+# 1. Include relevant assays (keep)
+# 2. Exclude irrelevant or wrongly annotated assays (remove)
+# Note: Patterns are case-insensitive substrings
+
+# Filtering thresholds
+min_size = 25                      # Minimum compounds per series
+abs_similarity_threshold = 0.3     # Required mean internal similarity
+rel_similarity_threshold = 0.3     # Required similarity to next compound
+
+[SAR.prefix]
+keep = ["agonistic activity"] # Match descriptions starting with 'agonistic activity'
+remove = ["antagonism", "antagonist"] # but remove descriptions starting with 'antagonism' or 'antagonist'
+
+[SAR.infix]
+keep = [" agonist"] # Match descriptions containing the pattern ' agonist'
+remove = ["inverse agonist", "antagonis"] # but remove any with 'inverse agonist' or 'antagonis' (to match antagonise, antagonism, and antagonist)
+
+[SAR.complete] # also infix but should match only one line (but not enforced)
+keep = []
+remove = []
+
+[SAR.manual]
+"PMID: 12345678" = "description to select from this source identifier"

@@ -1,0 +1,37 @@
+.env
+
+# workspaces
+ws*
+workspace*
+*venv*
+!example_workspace
+
+# Cache files
+.mypy_cache
+.pytest_cache
+.ruff_cache
+
+# Python file
+*.egg-info
+__pycache__
+build
+
+# VSCode files
+.vscode
+
+# macOS files
+.DS_Store
+._.DS_Store
+
+# Windows directories
+Thumbs.db
+desktop.ini
+
+# Notes
+*.idea
+template
+
+# Temporary files
+*.bak
+*.swp
+*.tmp

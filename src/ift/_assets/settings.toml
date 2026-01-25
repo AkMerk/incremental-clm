@@ -1,0 +1,117 @@
+[DATA]
+# The cutoff for the molecular weight of the molecules
+molwt_cutoff = 1000
+
+# The number of samples to be used for the pretraining evaluation
+sample_size = 10000
+
+# Number of top-ranking SMILES to include in the fine-tuning evaluation
+top_n = 30
+
+# Size of the training and validation set, the rest is used for the test set
+[DATA.split]
+train = 0.8
+val = 0.1
+
+# ECFP settings for data preparation
+[DATA.fp]
+radius = 2
+n_bits = 2048
+cutoff = 0.6
+
+# Model settings
+[MODEL]
+# Full vocabulary - either as list of strings or as string with a separator
+token_separator = "|"
+vocab_str = "A|G|E|U|H|B|C|N|O|F|Si|P|S|Cl|Se|Br|I|b|c|n|o|si|p|s|se|+|-|=|#|.|0|1|2|3|4|5|6|7|8|9|%|(|)|[|]|/|\\|@|@@"
+# Alternative:
+# vocab = ["A", "G", ...]
+
+# special tokens
+start = "G"
+end = "E"
+pad = "A"
+
+# Dimensionality of the embedding layer
+dims = 64
+
+# Pretraining settings
+max_len = 140
+
+# Defined number of LSTM cells
+[MODEL.units]
+2 = [1024, 256]
+3 = [1024, 1024, 1024]
+
+# Which dropout to use for non-randomized and randomized training, respectively
+[MODEL.dropout]
+non_randomized = 0.2
+randomized = 0.0
+
+# Settings for pretraining and fine-tuning
+# Training for $epochs (canonical/augmented models) or $epochs_randomized (randomized models)
+[PRETRAINING]
+epochs = 40
+random_epochs = 120
+
+batch_size = 512
+learning_rate = 0.001
+
+[FINETUNING]
+epochs = 100
+random_epochs = 100
+
+batch_size = 512
+learning_rate = 0.0001
+
+# Early stopping settings
+# After $patience epochs without improvement of $min_delta, the training is stopped
+# but at least $min_epoch epochs are trained.
+[PRETRAINING.early_stopping]
+patience = 3
+min_delta = 0.001
+min_epoch = 0
+
+# only used for canonical/augmented training
+[FINETUNING.early_stopping]
+patience = 3
+min_delta = 0.001
+min_epoch = 5
+
+# Reduce learning rate on plateau (only used with non-randomized training)
+# After $patience epochs without improvement of $min_delta, the learning rate is reduced
+# by a factor of $factor up to a minimum of $min_lr_factor * initial_lr.
+[PRETRAINING.reduce_lr_on_plateau]
+patience = 2
+factor = 0.5
+min_lr_factor = 0.1
+min_delta = 0.01
+
+# only used for canonical/augmented training
+[FINETUNING.reduce_lr_on_plateau]
+patience = 2
+factor = 0.5
+min_lr_factor = 0.1
+min_delta = 0.01
+
+# Settings for final application
+[FINAL]
+# Number of SMILES to generate per repetition
+sample_size = 10240
+# Remove the top results from the "all" strategy from the final results
+top_all_size = 100
+
+[TARGETS]
+# Search for targets in ChEMBL32 target dictionary:
+# WHERE pref_name LIKE $like [AND NOT LIKE $notlike]
+# [$target_name]
+# like =
+# notlike =
+
+ffa1 = { like = ['G-protein %120%', 'Free fatty%'] }
+blt2 = { like = 'Leukotriene B4 Receptor%' }
+lxr = { like = 'Liver X%' }
+pparg = { like = "Peroxisome%", notlike = "%co%" }
+rorg = { like = 'Nuclear receptor ROR%' }
+fxr = { like = 'Bile acid rec%' }
+thrb = { like = 'Thyroid hormone receptor%', notlike = '%associ%' }

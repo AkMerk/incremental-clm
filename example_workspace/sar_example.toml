@@ -1,0 +1,129 @@
+[SAR]
+min_size = 25                  # Minimum compounds per series
+abs_similarity_threshold = 0.3 # Required mean internal similarity
+rel_similarity_threshold = 0.3 # Required similarity to next compound
+
+[SAR.prefix]
+keep = [
+    "functional potency",
+    "agonist potency",
+    "synergistic agonist activity",
+    "transactivation by",
+    "in vitro agonist efficacy",
+    "maximal reporter activity",
+    "maximum transcriptional activation",
+    "cotransfection activity",
+    "transactivation potency",
+    "effective concentration against",
+    "effect on",
+    "activity against",
+    "modulator activity at",
+    "in vitro effective concentration",
+    "agonist response",
+    "agonist at human ppargamma",
+    "mean effective concentration",
+    "activity was assessed",
+    "effective agonist concentration",
+    "ability to promote differentiation",
+    "in vitro potency of ppar gene activation",
+    "in vitro transcription activation",
+    "in vitro agonistic activity",
+    "transcriptional activation",
+    "transactivation at",
+    "in vitro activity",
+    "agonist activity",
+    "activation of",
+    "agonistic activity",
+    "activity at",
+    "in vitro activation",
+    "agonist activity against",
+    "functional activity",
+    "in vitro transactivation",
+    "transactivation assay",
+    "in vitro transcriptional activation",
+    "transcriptional activation by",
+    "in vitro agonist activity",
+    "transactivation activity at",
+    "activation of ppargamma",
+    "activity at ppargamma",
+    "agonist activity at",
+    "transactivation of",
+    "partial agonist activity at",
+    "agonistic transcriptional activity in",
+]
+remove = [
+    # binding affinity
+    "final binding affinity",
+    "receptor binding affinity",
+    "competition-binding curves",
+    "binding assays",
+    "competitive binding",
+    "competitive displacement",
+    "binding affinity was",
+    "competitive binding affinity",
+    "ligand binding affinity",
+    "binding affinity of",
+    "binding affinity for",
+    "binding affinity against",
+    "initial binding affinity",
+    "in vitro binding affinity",
+    "in vitro binding to",
+    "binding affinity at",
+    "binding affinity to",
+    "displacement of",
+    "in vitro binding affinity for",
+    # antagonists, inverse agonists, repression
+    "antagonist activity",
+    "antagonist actvity",
+    "inverse agonist activity",
+    "transrepression activity",
+]
+[SAR.infix]
+keep = [
+    "small molecule agonists",
+    "agonistic activity",
+    "for agonist activity",
+    "to induce 50%",
+    "for inducing 50%",
+    "transactivation assay",
+    "transactivation activity",
+]
+remove = [
+    # binding affinity
+    "control specific binding",
+    "competitive binding",
+    "inhibiting the 50% binding",
+    # antagonists
+    "small molecule antagonists",
+    # wrong annotations
+    "ppardelta",
+    # NOTE:
+    # As the original BindingDB version is not available anymore, the provided version
+    # leads to an additional 28th series (PMID: 37243609)
+    "agonist activity at human ppargamma transfected in african green monkey cos7 cells assessed transactivation incubated for 16 hrs by luciferase assay",
+]
+
+[SAR.complete] # also infix but should match only one line (but not enforced)
+keep = [
+    "after 24 h treatment with the medicament, the cells were lysed with a lysis solution (cell culture lysis buffer, promega) and centrifuged, and the supernatant was collected. the supernatant was reacted with a fluorescence assay kit (promega) and counted by a fluorometer (ascent fluoroskan fl reader, thermo labsystems, finland), and the relative intensity of luciferase was determined. for the assay of the β-galactosidase activity used in the experiment as the internal reference (the internal reference for calibrating the transfection efficiency), 50 μl of the supernatant was transferred into a fresh microplate, treated with a promega kit, and the value was read with a microplate reader at a wavelength of 405 nm (bio-tech instruments inc., winooski, vt., usa)",
+    "luminescence-based cell-based assay",
+    "maximal intrinsic response against peroxisome proliferator activated receptor gamma transactivation",
+    "modulation of 6his-tagged ppargamma isoform 1 lbd (203 to 477 residues) (unknown origin) expressed in escherichia coli bl21(de3) cells assessed as increase in fitc-trap220 peptide recruitment after 1 to 4 hrs by tr-fret assay",
+]
+remove = [
+    # binding affinity
+    "the assay was performed according to manufacturer protocol.",
+    "fluorescence-polarization-based",
+]
+
+[SAR.manual]
+"PMID: 32886507" = "agonist activity at ppary in human hepg2 cells transfected with human ppre incubated for 14 to 16 hrs using pre-irradiated compound by firefly luciferase reporter gene assay"
+"PMID: 2944692" = "transactivation of human gal4-fused ppargamma lbd expressed in african green monkey cos7 cells co-expressing 5gal4 pgl3 tk luc after overnight incubation by luciferase reporter gene assay"
+"PMID: 15163205" = "in vitro potency of ppar gene activation against human ppar gamma receptor using chimeric gal4-hppar transactivation assay (ta)"
+"PMID: 31623970" = "transactivation of chimeric gal4-fused human ppargamma transfected in hek293ebna cells measured at 24 hrs after drug treatment by steady-glo luciferase assay reagent based luminescence assay"
+"PMID: 22070604" = "agonist activity at human ppargamma expressed in cos-1 cells co-expressing with gal4 by transactivation assay"
+"PMID: 29446942" = "transactivation of human gal4-fused ppargamma lbd expressed in african green monkey cos7 cells co-expressing 5gal4 pgl3 tk luc after overnight incubation by luciferase reporter gene assay"
+"PMID: 34818007" = "partial agonist activity at gal4-tagged human ppargamma lbd expressed in hek293t cells incubated for 12 to 14 hrs by dual-glo luciferase assay"
+"PMID: 32267688" = "partial agonist activity at gal4-fused ppargamma lbd (unknown origin) expressed in hek293t cells after 14 to 16 hrs by dual-glo luciferase assay"
+"PMID: 9836622" = "in vitro agonist activity against peroxisome proliferator activated receptor-gamma (ppar-gamma), using alkaline phosphatase activity transactivator assay"
+"PMID: 14592510" = "in vitro agonistic activity against ppar gamma along with 100 nm brl-49653"
