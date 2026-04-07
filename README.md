@@ -38,6 +38,8 @@ git clone https://github.com/AkMerk/incremental-clm --depth 1
 cd incremental-clm
 
 # Create and activate virtual environment
+# virtualenv needs python3-virtualenv and python3.10 installed on the system
+# alternatively use uv, conda, ... to create the virtual environment
 python3 -m virtualenv ift_venv --python=python3.10
 . ift_venv/bin/activate
 
@@ -95,7 +97,7 @@ ift --help # Should show the available commands for the IFT pipeline
 #### macOS
 ```bash
 # test gpu
-pip install pytest && pytest tests/test_gpu.py # should pass with 3 passed, 1 xfailed
+pip install pytest && pytest tests/test_gpu.py # should pass with 3 passed, 1 skipped
 ```
 
 #### Linux
@@ -208,7 +210,7 @@ PMID:123456789,CCN,2.4
 > **_Warning:_** Activity values must be in increasing order within each series (e. g., pEC50)
 
 #### Demo Data
-For testing, use provided example: `example_workspace/test_sar.csv`
+For testing, use provided example: `example_workspace/prepared/sar.csv`
 
 #### Automatic SAR data generation
 Generate SAR data from public databases (ChEMBL and [BindingDB](https://www.bindingdb.org/rwd/bind/index.jsp)):
