@@ -1,4 +1,6 @@
 .env
+.pdm-build/
+.pdm-python
 
 # workspaces
 ws*
@@ -7,17 +9,18 @@ workspace*
 !example_workspace
 
 # Cache files
-.mypy_cache
-.pytest_cache
-.ruff_cache
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
 
 # Python file
-*.egg-info
-__pycache__
-build
+*.egg-info/
+__pycache__/
+build/
+dist/
 
 # VSCode files
-.vscode
+.vscode/
 
 # macOS files
 .DS_Store

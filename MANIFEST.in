@@ -1,7 +1,0 @@
-# Include all .toml, .sql files in the src/ift/_assets directory
-include src/ift/_assets/settings.toml
-recursive-include src/ift/_assets/queries *.sql
-recursive-include src/ift/sar/queries *.sql
-recursive-include src/ift/sar_old/queries *.sql
-include src/ift/external/chem_tools/_assets/pains.txt
-include src/ift/external/simple_io/_assets/mysql2sqlite

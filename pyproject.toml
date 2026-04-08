@@ -1,10 +1,6 @@
-[build-system]
-requires = ["setuptools>=42", "wheel"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "ift"
-version = "0.1.0"
+dynamic = ["version"]
 requires-python = ">=3.10, <3.11"
 authors = [{ name = "Tim Hörmann", email = "tim.hoermann@cup.uni-muenchen.de" }]
 description = "Structural optimization of drug molecules by generative deep learning."
@@ -46,10 +42,6 @@ dependencies = [
 homepage = "https://github.com/AkMerk/incremental-clm"
 repository = "https://github.com/AkMerk/incremental-clm"
 
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["ift*"]
-
 [project.scripts]
 ift = "ift:cli"
 
@@ -73,28 +65,46 @@ dev = [
   "ipykernel>=6.29.5",
 ]
 
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.pdm.version]
+source = "file"
+path = "src/ift/__init__.py"
+
 [tool.mypy]
-python_version = "3.10"
-enable_error_code = """type-arg,no-untyped-def,redundant-cast,redundant-self,comparison-overlap,
-                    no-untyped-call,no-any-return,no-any-unimported,unreachable,redundant-expr,
-                    possibly-undefined,truthy-bool,truthy-iterable,ignore-without-code,
-                    unused-awaitable,unused-ignore,explicit-override,unimported-reveal"""
+strict = true
 disable_error_code = "import-untyped"
+enable_error_code = """type-arg,no-untyped-def,redundant-cast,redundant-self,comparison-overlap,
+                    no-untyped-call,no-any-return,no-any-unimported,unreachable,deprecated,redundant-expr,
+                    possibly-undefined,truthy-bool,truthy-iterable,ignore-without-code,
+                    unused-awaitable,unused-ignore,explicit-override,unimported-reveal,mutable-override,unimported-reveal,explicit-any"""
+
+# untyped definitions and calls
 disallow_untyped_calls = true
 disallow_untyped_defs = true
-warn_unused_ignores = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+
+# configuring warnings
 warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
 warn_return_any = true
 warn_unreachable = true
+
 exclude = ["build", "docs"]
 
 [tool.coverage.run]
-source = ["src"]
+source = ["tests", "src"]
 command_line = "-m pytest"
 branch = true
 
 [tool.coverage.report]
-exclude_also = ["if TYPE_CHECKING:", 'if __name__ == "__main__":']
+omit = ["_types.py"]
+exclude_also = ["if TYPE_CHECKING:", 'if __name__ == "__main__"', "@overload"]
 fail_under = 100
 show_missing = true
 
@@ -112,71 +122,46 @@ testpaths = ["tests"]
 
 [tool.vulture]
 ignore_names = ["_*", "unused_*"]
-paths = [".whitelist", "src"]
+paths = [".whitelist", "tests", "src"]
 make_whitelist = true
 sort_by_size = true
 verbose = false
 
 [tool.ruff]
-fix = true
-show-fixes = true
-
-exclude = [".git", ".idea", ".mypy_cache", ".tox", ".venv", ".nox"]
-
-target-version = "py310"
 line-length = 100
-indent-width = 4
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-skip-magic-trailing-comma = true
 
 [tool.ruff.lint]
 dummy-variable-rgx = "^(dummy_.*|unused_.*|_)$"
 
 select = ["ALL"]
 
-fixable = ["ALL"]
-
 ignore = [
   "PLC0415", # `import` should be at the top-level of a file
-
   "ISC001", # implicit-str-concat
   "COM812", # missing-trailing-comma
-  # ALLOW PICKLE USE
   "S301", # `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue
-  # IGNORE TODO
-  "TD002",  # Missing author in TODO; try: `# TODO(<author_name>): ...` or `# TODO @<author_name>: ...`
   "TD003",  # Missing issue link on the line following this TODO
   "FIX002", # Line contains TODO, consider resolving the issue
   "FBT001", # Boolean-typed positional argument in function definition
   "FBT002", # Boolean default positional argument
   "FBT003", # Boolean positional value in function call
-  # "T201",  # `print` found
-  "NPY002", # Replace legacy `np.random.permutation` call with `np.random.Generator.permutation`
   "ANN401", # Dynamically typed expressions (typing.Any) are disallowed in `**kwargs`
-  # EXCEPTIONS
   "EM101",  # Exception must not use a string literal, assign to variable first
   "EM102",  # Exception must not use an f-string literal, assign to variable first
   "TRY003", # Avoid specifying long messages outside the exception class
   "TRY300", # Use of else blocks in try/except
-  # DOCSTRINGS
-  #"D102",  # Missing docstring in public method
-  #"D103",  # Missing docstring in public function
   "D105", # Missing docstring in magic method
-  # "D107",  # Missing docstring in `__init__`
-  #"D415",  # First line should end with a period, question mark, or exclamation point
+  # custom change
+  "NPY002", # Replace legacy `np.random.randint` call with `np.random.Generator`"
+  "TD002", # Missing author in TODO
 ]
+
+# custom change
+[tool.ruff.lint.pylint]
+max-args = 10
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
-
-[tool.ruff.lint.mccabe]
-max-complexity = 10
-
-[tool.ruff.lint.pylint]
-max-args = 10
 
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
@@ -188,7 +173,6 @@ split-on-trailing-comma = false
 
 # conf.py automatically created by Sphinx
 "docs/conf.py" = ["INP001", "D100", "ERA001", "A"]
-"noxfile.py" = ["INP001"]
 
 # Test files do not need to have docstrings at each test function
 # S101: assert, PLR2004: magic value comparison, T20: print statements

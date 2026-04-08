@@ -7,6 +7,8 @@ import multiprocessing
 from ift import backend, dstruct, final_application, incremental, pretraining, setup, utils
 from ift._cli import cli
 
+__version__ = "0.1.0"
+
 MAIN_PROCESS = multiprocessing.current_process().name == "MainProcess"
 
 
