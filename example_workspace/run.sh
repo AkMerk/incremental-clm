@@ -2,6 +2,15 @@
 set -euo pipefail
 # requirement: activated virtual environment with ift installed
 
+# number of cores for macOS/Linux
+__nproc() {
+    if [ "$(uname)" = "Darwin" ]; then
+        sysctl -n hw.logicalcpu
+    else
+        nproc
+    fi
+}
+
 # add environment variables for CUDA
 PYTHON_SITE=$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
 LD_LIBRARY_PATH="$(find "$PYTHON_SITE" -type d -path "*/nvidia/*/lib" | tr '\n' ':')${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -81,7 +90,7 @@ echo "Prospective run..."
 
 # prospective
 echo "Downloading existing ChEMBL and SureChEMBL compounds, takes around 30 minutes..."
-ift download chembl_compounds surechembl_compounds --n-jobs "$(nproc)"
+ift download chembl_compounds surechembl_compounds --n-jobs "$(__nproc)"
 echo "Compounds downloaded."
 
 if [ ! -f "runs/prospective/config.json" ]; then
@@ -116,4 +125,4 @@ read -r -p "Clear existing models? (y/N): " reply
 if [ "$reply" = "y" ]; then
     rm -rf finals/prospective/runs
 fi
-ift final --filter-smis finals/prospective/top_all.smi -- prospective pparg_2l_rnd.h5 1.012 top_final.smi 
+ift final --filter-smis finals/prospective/top_all.smi -- prospective pparg_2l_rnd.h5 1.012 top_final.smi

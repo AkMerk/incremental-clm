@@ -89,7 +89,7 @@ def find_actives(
     values_smis_list: list[FoundSmi] = []
 
     for known in holdout_set:
-        found = ranked_smis.get(known.smi, None)
+        found = ranked_smis.get(known.smi)
 
         # the holdout SMILES was not found
         if found is None:
