@@ -559,7 +559,7 @@ def get_files() -> DownloadedFiles:
 
 if __name__ == "__main__":
     add_colored_handler(level=logging.INFO)
-    app = doctyper.SlimTyper()
+    app = doctyper.DocTyper()
     app.command()(download_cli)
     app()
 

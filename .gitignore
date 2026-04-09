@@ -38,3 +38,9 @@ template
 *.bak
 *.swp
 *.tmp
+
+example_workspace/runs/*/*.csv
+example_workspace/runs/run*/
+example_workspace/downloads/
+example_workspace/scores/
+example_workspace/finals/prospective/top_final.smi

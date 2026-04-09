@@ -22,7 +22,6 @@ def _configure_logging() -> None:
     logging.getLogger("matplotlib").setLevel(logging.WARNING)
     logging.getLogger("pydot").setLevel(logging.WARNING)
     logging.getLogger("h5py").setLevel(logging.WARNING)
-    logging.getLogger("fakeredis").setLevel(logging.INFO)
     logging.getLogger("urllib3").setLevel(logging.INFO)
     logging.getLogger("asyncio").setLevel(logging.INFO)
     logging.getLogger("ift.external.simple_dl").setLevel(logging.INFO)
@@ -38,7 +37,7 @@ def cli() -> int:
 
     _configure_logging()
 
-    pretrain = doctyper.SlimTyper(
+    pretrain = doctyper.DocTyper(
         help=textwrap.dedent("""\
     Create a CLM using ChEMBL data. Filters out ligands of specified targets.
 
@@ -52,7 +51,7 @@ def cli() -> int:
     pretrain.command("train")(pretrain_cli)
     pretrain.command("eval")(eval_pretraining_cli)
 
-    run = doctyper.SlimTyper(
+    run = doctyper.DocTyper(
         help=textwrap.dedent("""\
     Runs the IFT pipeline.
 
@@ -67,7 +66,7 @@ def cli() -> int:
     run.command("sample")(sample_cli)
     run.command("eval")(eval_cli)
 
-    app = doctyper.SlimTyper(
+    app = doctyper.DocTyper(
         help=textwrap.dedent("""\
     Prepares data from databases for training.
 
